@@ -14,7 +14,6 @@ COPY Dockerfile compose.yaml .dockerignore ./
 COPY scripts ./scripts
 COPY docs/phase2/SELF_HOSTING.md ./docs/phase2/SELF_HOSTING.md
 RUN npm run build
-RUN tar -czf dist/source.tar.gz package.json package-lock.json index.html tsconfig.json vite.config.ts Dockerfile compose.yaml .dockerignore LICENSE THIRD_PARTY_NOTICES.md README.md CONTRIBUTING.md scripts src shared public server docs
 
 FROM node:24.13.0-bookworm-slim AS server-deps
 WORKDIR /app/server
