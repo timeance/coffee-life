@@ -33,3 +33,5 @@ CI 在应用代码存在时运行 Windows/Ubuntu 的锁文件安装、完整测�
 Gemini 回收问题的最小修订与六份公开文档校正已纳入本地最终代码。Windows Node 24.13.0 / npm 11.8.0 下，最终 `npm test` 于 16:27:36 开始，15 个文件 / 504 项全部通过、无失败或跳过；TypeScript / Vite 生产构建与 72 文件源码 ZIP 成功。实际浏览器验证了含图片的豆袋与备份恢复、正式冲煮到库存 / 历史 / 统计，以及配方 JSON 文件往返和另存。详细证据范围见 [收口记录](phase3/V1_CLOSEOUT.md)。
 
 本轮授权将这些修订提交并更新既有 PR #1/#2；保持 #2 以 #1 分支为基底，不自动合并、改向 `main`、创建标签 / Release、推送镜像或部署。当前远端 SHA 与 CI 结果以两个 PR 的最新状态为准，以上历史 SHA、文件数及运行记录均不冒充当前远端证据。
+
+应用实现快照 `d6e599f` 的 [CI run 46842814998](https://github.com/timeance/coffee-life/actions/runs/46842814998) 四项任务全部成功：196 个 tracked files 仓库检查、Windows / Ubuntu 各 15 个文件 / 504 项完整测试与生产构建、Linux Docker build-only。两平台均生成 72 文件源码 ZIP，未启动容器。文档分支 `a6ba041` 的 [CI run 46842715229](https://github.com/timeance/coffee-life/actions/runs/46842715229) 仓库检查成功，应用及 Docker 任务明确跳过。后续纯文档提交的检查以对应 PR 当前 SHA 为准。

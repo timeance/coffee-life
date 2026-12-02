@@ -14,7 +14,7 @@
 在 Git 应用检出目录执行，Windows Node 24.13.0、npm 11.8.0，使用隔离合成数据。
 
 ```sh
-npm test -- --reporter=default --reporter=json --outputFile=../closeout/vitest-results.json
+npm test -- --reporter=default --reporter=json --outputFile=../closeout/vitest-final-results.json
 npm run build
 node scripts/check-repository.mjs
 git diff --check
@@ -25,6 +25,8 @@ git diff --check
 TypeScript 与生产构建成功，生成 72 文件 `dist/source.zip`。主 JS 约 583 kB，保留超过 500 kB 的体积告警；未因告警追加拆包，不将构建成功等同目标手机性能通过。源码 ZIP 在最后文档变更后重新生成，校验文件内容与当前源码一致。仓库隐私、相对链接和差异检查以本轮本地核查回执为准。
 
 原始测试 JSON、构建与核查日志留在本机会话的 `closeout/`，不提交测试数据库、浏览器完整备份、依赖目录或凭据。推送后的 Windows / Ubuntu 全量测试及 Linux Docker build-only 以 [PR #1](https://github.com/timeance/coffee-life/pull/1) / [PR #2](https://github.com/timeance/coffee-life/pull/2) 当前 SHA 的 Checks 为准；旧 CI 不代替新提交结果。
+
+应用实现快照 `d6e599f` 的 [CI run 46842814998](https://github.com/timeance/coffee-life/actions/runs/46842814998) 已完成：仓库检查、Windows / Ubuntu 各 15 个文件与 504 项完整测试、生产构建及 Linux Docker build-only 全部通过。文档层 `a6ba041` 的 [CI run 46842715229](https://github.com/timeance/coffee-life/actions/runs/46842715229) 仓库检查通过，应用 / Docker 按预期跳过。本段之后的文档收尾不改应用实现，最新提交检查仍以 PR 当前 SHA 为准。
 
 ## 实际浏览器流程
 
