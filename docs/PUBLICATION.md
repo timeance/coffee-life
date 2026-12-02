@@ -14,3 +14,16 @@ CI 在应用代码存在时运行 Windows/Ubuntu 的锁文件安装、完整测�
 正式发布仍需用户验收及目标环境验证，详见 [Phase 3 报告](phase3/V1_REPORT.md)。真实模型、Android 和物理双设备的结果不能由 CI 推断。Git 中保留的合成数据也不应直接迁入用户正式库存。
 
 2026-12-02 发布准备时，在全新隔离检出目录按两个锁文件安装。根安装成功；服务端普通 `npm ci` 误触发 `node-gyp rebuild`，本机没有可用 C++ 工具链而失败。服务端改用 `--ignore-scripts` 后安装成功，锁定依赖的平台二进制实际通过全套 413 项测试（09:50:26 开始，8.43 秒），包括真实 SQLite、图片和 CLI。README、CI、Docker 及部署指南采用相同命令；这项 Windows 结果不证明 Linux 或其他 CPU 平台通过，最终状态以对应 CI 检查为准。隔离目录生产构建同时成功，仍保留原有 JS 体积告警。
+
+2026-12-02 的 [PR #1](https://github.com/timeance/coffee-life/pull/1) 与 [PR #2](https://github.com/timeance/coffee-life/pull/2) 已建立，仍保持打开，未合并。第二层基底为第一层分支；合并 #1 后再将 #2 改向 `main`。两个远端分支的路径和每个 blob 对象均与本地提交相同，共 190 个文件，不包含安装或运行产物。
+
+应用提交 `22a1bcf2c0c92dc893b2a4f51b419d0b40f0d0ec3cac6b9cbaf799fbb56e4cda` 的 [CI run 46790907919](https://github.com/timeance/coffee-life/actions/runs/46790907919) 实际结果：
+
+| 检查 | 实际结果 |
+|---|---|
+| 仓库文件与应用检测 | 通过，应用检查启用 |
+| Windows / Node 24.22.3 | 锁文件安装、12 个文件/413 项测试、生产构建及 71 文件源码 ZIP 通过 |
+| Ubuntu / Node 24.22.3 | 锁文件安装、12 个文件/413 项测试、生产构建及 71 文件源码 ZIP 通过 |
+| Linux Docker | 仅镜像构建通过；没有 registry 登录、镜像推送、容器启动或部署 |
+
+这组 CI 是该提交的历史实测；后续提交以对应 Checks 为准。Android、物理双设备、Compose/容器运行、分发许可与真实模型仍待验证。文档层的应用任务按预期跳过，不混计为应用通过。

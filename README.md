@@ -4,7 +4,7 @@
 
 > **开发预览 · `1.0.0-preview.1`**
 >
-> 已有本机自动化与浏览器流程验证，尚未完成用户阶段验收或正式发布。Android 真机、Docker/Compose、双设备 HTTPS 同步和真实模型等仍有待测项，详见下方验证状态。
+> 已有本机自动化、浏览器流程和双平台 CI 验证，尚未完成用户阶段验收或正式发布。Android 真机、Docker/Compose 实际运行、双设备 HTTPS 同步和真实模型等仍有待测项，详见下方验证状态。
 
 ![Coffee Life 桌面首页](docs/phase3/01a231f9-674b-7490-b636-7db104f7bac0/home-desktop.jpg)
 
@@ -54,7 +54,7 @@ npm run preview -- --port 4173 --strictPort
 
 ## 可选部署与同源迁移
 
-纯本地模式可将构建后的 `dist/` 放在静态站点上；离线/PWA 功能需要 HTTPS 或浏览器认可的本机安全上下文。需要同步时，按 [自托管与恢复指南](docs/phase2/SELF_HOSTING.md) 配置 Node 24、私有密码文件、SQLite 数据/备份目录及 HTTPS 反向代理。仓库提供 [Dockerfile](Dockerfile) 和 [Compose 配置](compose.yaml)，目前尚未完成 Docker/Linux 运行验证。
+纯本地模式可将构建后的 `dist/` 放在静态站点上；离线/PWA 功能需要 HTTPS 或浏览器认可的本机安全上下文。需要同步时，按 [自托管与恢复指南](docs/phase2/SELF_HOSTING.md) 配置 Node 24、私有密码文件、SQLite 数据/备份目录及 HTTPS 反向代理。仓库提供 [Dockerfile](Dockerfile) 和 [Compose 配置](compose.yaml)；CI 已验证 Linux 镜像构建，Compose 启动、容器运行及目标部署仍待验证。
 
 **同步页面与 API 需要同源。** 更换协议、域名或端口会切换浏览器数据空间；例如 `4173` 的预览与 `3000` 的服务是不同 Origin。迁移前在原地址下载完整 ZIP，在新服务地址打开应用并恢复，核对数据后再明确确认迁入同步。不要把新地址的空数据库误认为原数据丢失。
 
@@ -64,11 +64,13 @@ npm run preview -- --port 4173 --strictPort
 
 [Phase 3 报告](docs/phase3/V1_REPORT.md)记录了 2026-12-02 的 Windows Node 24 本机结果：12 个测试文件、413 项通过，以及 TypeScript/Vite 构建成功。证据包括真实本机 HTTP/SQLite 集成、隔离 IndexedDB、AI mock 和部分浏览器流程；这是当时的开发验证记录，当前分支结果应以实际运行日志及 PR 检查为准。
 
+同日的 [GitHub CI](https://github.com/timeance/coffee-life/actions/runs/46790907919) 对应用提交 `22a1bcf` 在 Windows、Ubuntu（Node 24.22.3）各通过 413 项测试和生产构建，Linux Docker 镜像构建通过；没有启动或部署该镜像。完整交付与复现范围见 [仓库验证记录](docs/PUBLICATION.md)。
+
 以下仍不能标为通过：
 
 - Android 真机离线、冷启动、后台计时、软键盘及存储持久化；手机尺寸截图不等同于真机测试。
 - 两台物理设备的同源 HTTPS 同步、图片、并发盘点和完整恢复流程。
-- Docker/Compose 构建运行、Linux 原生依赖、卷与 secret 权限，以及目标平台分发许可核查。
+- Compose 启动、容器实际运行、卷与 secret 权限，以及目标平台原生二进制分发许可核查。
 - 真实文本/视觉模型的准确度、完整 UI 流程与供应商网络兼容；mock 不替代真实端点验证。
 - 用户 A/B/C 阶段验收和正式发布。计时在后台可能暂停屏幕更新，返回后按时间锚点补算；系统时钟调整须人工核对，不承诺后台常驻、声音或震动提醒。
 
