@@ -1,0 +1,12 @@
+{
+  "command": [
+    "tools\\bun.exe",
+    "install",
+    "--frozen-lockfile",
+    "--ignore-scripts"
+  ],
+  "cwd": "roastbook",
+  "exit_code": 0,
+  "elapsed_seconds": 356.828,
+  "log": "H:\\Codex\\coffee life\\docs\\phase0\\01a231f9-674b-7490-b636-7db104f7bac0\\evidence\\roastbook-install-isolated.log"
+}

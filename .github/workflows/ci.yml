@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository:
+    name: Repository checks and application detection
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      application: ${{ steps.application.outputs.present }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check tracked repository files
+        run: node scripts/check-repository.mjs
+      - name: Detect application manifests
+        id: application
+        shell: node {0}
+        run: |
+          const { existsSync, appendFileSync } = require('node:fs');
+          const present = existsSync('package.json');
+          if (present) {
+            for (const manifest of ['package-lock.json', 'server/package.json', 'server/package-lock.json']) {
+              if (!existsSync(manifest)) throw new Error(`Application is incomplete: missing ${manifest}`);
+            }
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT, `present=${present}\n`);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, present
+            ? 'Application present: Windows/Linux tests, build and Linux Docker build are required.\n'
+            : 'Application absent: application tests, build and Docker jobs are skipped (documentation/workflow layer).\n');
+
+  application:
+    name: Application / ${{ matrix.os }} / Node 24
+    needs: repository
+    if: needs.repository.outputs.application == 'true'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install client dependencies from lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Install server dependencies from lockfile
+        run: npm ci --prefix server --ignore-scripts --no-audit --no-fund
+      - name: Test client and server
+        run: npm test
+      - name: Build application and corresponding source
+        run: npm run build
+
+  docker:
+    name: Linux Docker build only
+    needs: repository
+    if: needs.repository.outputs.application == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Build image without registry login or push
+        run: docker build --tag coffee-life:ci .

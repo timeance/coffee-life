@@ -1,0 +1,26 @@
+
+> coffee-life@1.0.0-preview.1 build
+> tsc -b && vite build && node scripts/build-source.mjs
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 50 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.62 kB │ gzip:   0.42 kB
+dist/sw.js                        1.05 kB
+dist/assets/index-DRktkrqv.css   17.21 kB │ gzip:   4.52 kB
+dist/assets/index-CtuUEjef.js   574.42 kB │ gzip: 184.61 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 689ms
+Corresponding application source: 71 files in dist/source.zip
+npm notice
+npm notice New minor version of npm available! 11.8.0 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice

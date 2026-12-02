@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": "dist/assets/index-DFoOOnDb.css",
+      "size": 16370,
+      "sha256": "4dca8b764c956837df5c808bdae1a00d99d098ac5198e63ed1b810df0106c374"
+    },
+    {
+      "path": "dist/assets/index-DVX2wOWK.js",
+      "size": 480641,
+      "sha256": "daf0825c02d676b904b7ef78b7d847492e844f776b77ccf2d360a027bba81030"
+    },
+    {
+      "path": "dist/icon-192.png",
+      "size": 1325,
+      "sha256": "385e459c0eed784d062a304674e22b410f7489a67a9da94c6bea02437bf9a5d0"
+    },
+    {
+      "path": "dist/icon-512.png",
+      "size": 3734,
+      "sha256": "bb7d538e4c5d95c1cb14621b9472c2cc1cdb493758682e62cbaa2473d2bd4342"
+    },
+    {
+      "path": "dist/icon.svg",
+      "size": 483,
+      "sha256": "fa6923b1a8d50e3c063f50525b759f24d5a599dd6df905d2636422a1a5c9414b"
+    },
+    {
+      "path": "dist/index.html",
+      "size": 622,
+      "sha256": "35070dcc7c2353c8652dae525ae148d11de93ee2526a10577b9935bc661fe650"
+    },
+    {
+      "path": "dist/LICENSE.txt",
+      "size": 35184,
+      "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
+    },
+    {
+      "path": "dist/manifest.webmanifest",
+      "size": 463,
+      "sha256": "504fae548e2eba9bc8ab15a2fe3d9ebad03b7d24d9ec0e86302546523b6ce6f7"
+    },
+    {
+      "path": "dist/sw.js",
+      "size": 1058,
+      "sha256": "7d177b401590d2ce54d54b425f10de132b423f7254585c3877085d275cfd1111"
+    },
+    {
+      "path": "dist/THIRD_PARTY_NOTICES.txt",
+      "size": 405453,
+      "sha256": "e078a1bca43637d284058f5aca084eaa06f11addc5f0da0807340c3b27a3b90a"
+    }
+  ]
+}

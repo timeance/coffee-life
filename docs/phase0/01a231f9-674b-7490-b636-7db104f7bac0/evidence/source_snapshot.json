@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01 Asia/Hong_Kong",
+  "os": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.4",
+  "git": {
+    "head": {
+      "exit": 0,
+      "output": "b2acf7a21836607070201bac9e0b80ab6723318b",
+      "stderr": ""
+    },
+    "top": {
+      "exit": 0,
+      "output": "H:/Codex/coffee life/docs/phase0/01a231f9-674b-7490-b636-7db104f7bac0/roastbook",
+      "stderr": ""
+    },
+    "status": {
+      "exit": 0,
+      "output": "## main...origin/main",
+      "stderr": ""
+    },
+    "remotes": {
+      "exit": 0,
+      "output": "origin\thttps://github.com/roastbook/app.git (fetch)\norigin\thttps://github.com/roastbook/app.git (push)",
+      "stderr": ""
+    },
+    "commit": {
+      "exit": 0,
+      "output": "b2acf7a21836607070201bac9e0b80ab6723318b\n2026-11-26T19:42:18Z\n2026-11-26T19:42:18Z\nfix(ai): reconstruct bag shape and color during beautification",
+      "stderr": ""
+    },
+    "hooks_ssh_pushurl": {
+      "exit": 1,
+      "output": "",
+      "stderr": ""
+    }
+  },
+  "submodules": null,
+  "metrics": {
+    "pg_tables": 69,
+    "sql_migrations": 89,
+    "tsx_components": 225,
+    "tsx_routes": 66,
+    "test_files": 148
+  }
+}

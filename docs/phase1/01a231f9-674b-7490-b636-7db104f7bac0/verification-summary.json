@@ -1,0 +1,46 @@
+{
+  "application_version": "0.1.0-alpha.1",
+  "test_command": "npm.cmd test -- --reporter=default --reporter=json --outputFile=docs/phase1/01a231f9-674b-7490-b636-7db104f7bac0/vitest-results.json",
+  "tests_passed": 266,
+  "tests_failed": 0,
+  "build_command": "npm.cmd run build",
+  "build_exit_code": 0,
+  "final_browser_script": "/assets/index-DVX2wOWK.js",
+  "source_file_count": 41,
+  "build_file_count": 10,
+  "baseline_files_checked": 15,
+  "baseline_modified_files": [
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "documentation_links_checked": 17,
+  "missing_local_links": [],
+  "screenshots": {
+    "desktop-en-light.jpg": {
+      "width": 1127,
+      "height": 840,
+      "sha256": "dd9b0e09a07566be29d43d576f17d4cbd764fdf27d0eb546c82efe8ae79c74cb"
+    },
+    "desktop-zh-final.jpg": {
+      "width": 1265,
+      "height": 741,
+      "sha256": "6909e0f9845981c3b593e1b62e3db501f97c1aee57834725b3f8556aa681c837"
+    },
+    "mobile-en-light.jpg": {
+      "width": 375,
+      "height": 881,
+      "sha256": "e94967b86f9dec72fd1e0894dad0b2b4000abc692b928c05057d7a9b5da934a7"
+    },
+    "mobile-zh-final.jpg": {
+      "width": 375,
+      "height": 881,
+      "sha256": "7502ce09bcecd0d47d0985c3db909e7570cb5a02c53b3036fbaed0c8fc1dd117"
+    }
+  },
+  "not_executed": [
+    "Android physical device/PWA cold restart/airplane mode",
+    "real authorized AI endpoint and packaging accuracy",
+    "human 10-15 second recording timing",
+    "full screen-reader/contrast audit"
+  ]
+}

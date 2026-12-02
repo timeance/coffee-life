@@ -1,0 +1,51 @@
+# Dependencies, generated builds and local publication checkouts
+node_modules/
+dist/
+*.tsbuildinfo
+.publish/
+.test-data/
+.agents/
+.codex/
+.aws/
+
+# Private configuration and runtime data
+.env*
+!.env.example
+*.local
+data/
+backups/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.lock
+*.pem
+*.key
+*.p12
+*.pfx
+*.partial-*
+*.restore-*
+*.before-restore-*
+
+# Research dependencies, upstream clones and isolated test artifacts
+docs/**/cache/
+docs/**/tools/
+docs/**/node_modules/
+docs/**/roastbook/
+docs/**/alternatives/sources/
+docs/**/evidence/sync_sources.json
+__pycache__/
+docs/**/test-data/
+docs/**/test-output/
+docs/**/npm-cache/
+docs/**/browser/
+docs/**/sqlite-data-*/
+docs/**/browser-synthetic-full-backup.zip
+server/test-session/
+server/01*/
+
+# Editor / operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
