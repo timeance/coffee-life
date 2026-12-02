@@ -1,0 +1,13 @@
+{
+  "command": [
+    "tools/bun.exe",
+    "test",
+    "--preload",
+    "../windows-browser-preload.ts",
+    ".browser.test.ts"
+  ],
+  "cwd": "roastbook",
+  "exit_code": 0,
+  "elapsed_seconds": 9.25,
+  "log": "H:\\Codex\\coffee life\\docs\\phase0\\01a231f9-674b-7490-b636-7db104f7bac0\\evidence\\roastbook-browser-runtime-focused.log"
+}

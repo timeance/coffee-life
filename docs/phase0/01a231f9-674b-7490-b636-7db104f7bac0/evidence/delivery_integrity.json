@@ -1,0 +1,106 @@
+{
+  "scope": "Documentation/file integrity only, not S/X/U or business acceptance",
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "unchanged": true
+    },
+    {
+      "path": "CHANGELOG.md",
+      "unchanged": true
+    },
+    {
+      "path": "README.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/ACCEPTANCE.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/DATA_CONTRACT.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/PHASE_0.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/PRD.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/TRACEABILITY.md",
+      "unchanged": true
+    },
+    {
+      "path": "prompts/CODEX_PROMPT.md",
+      "unchanged": true
+    },
+    {
+      "path": "prompts/REVIEW_PROMPT.md",
+      "unchanged": true
+    },
+    {
+      "path": "references/development_readiness_review.md",
+      "unchanged": true
+    },
+    {
+      "path": "references/review_round_1.md",
+      "unchanged": true
+    },
+    {
+      "path": "references/review_round_3.txt",
+      "unchanged": true
+    }
+  ],
+  "reports": [
+    {
+      "path": "PHASE_0_REPORT.md",
+      "bytes": 10460,
+      "sha256": "4b145fad8b255709d6c16cdbbdb3afaee04df4d98813a09555c18add10f75f7a"
+    },
+    {
+      "path": "SOURCE_AUDIT.md",
+      "bytes": 18612,
+      "sha256": "ca1cfa70742efab51136b6ec92a4087148ff1c42e671e5223425744581ace731"
+    },
+    {
+      "path": "TECH_VALIDATION.md",
+      "bytes": 22276,
+      "sha256": "7b3a62d48627fe7f4f5df39497d89f9e651cf4717fe720553ebbe2b00712be63"
+    },
+    {
+      "path": "ARCHITECTURE_PROPOSAL.md",
+      "bytes": 25002,
+      "sha256": "e1312ff65bf7d6d2cc224b2a84f436b59836ba2e6ab17a4f5227dcb2932f8ee3"
+    },
+    {
+      "path": "IMPLEMENTATION_PLAN.md",
+      "bytes": 28808,
+      "sha256": "cb0142edc4b385e4d3806ef3a1dc69d92de045aa027a535e6e159e23b5416e9d"
+    }
+  ],
+  "broken_local_links": [],
+  "missing_tech_ids": {
+    "S": [],
+    "X": [],
+    "U": []
+  },
+  "missing_plan_ids": {
+    "A": [],
+    "B": [],
+    "C": []
+  },
+  "roastbook_exact_HEAD_regular_files": 1168,
+  "source_content_mismatches": [],
+  "result": "PASS"
+}

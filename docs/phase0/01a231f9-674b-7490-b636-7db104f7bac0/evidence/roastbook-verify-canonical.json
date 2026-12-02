@@ -1,0 +1,11 @@
+{
+  "command": [
+    "tools/bun.exe",
+    "run",
+    "verify"
+  ],
+  "cwd": "roastbook",
+  "exit_code": 1,
+  "elapsed_seconds": 49.547,
+  "log": "H:\\Codex\\coffee life\\docs\\phase0\\01a231f9-674b-7490-b636-7db104f7bac0\\evidence\\roastbook-verify-canonical.log"
+}

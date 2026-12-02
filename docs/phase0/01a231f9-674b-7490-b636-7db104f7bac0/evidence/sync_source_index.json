@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-01 Asia/Hong_Kong",
+  "scope": "Source references from the historical Phase 0 snapshot; document bodies omitted. Not a new fetch or compatibility verification.",
+  "original_snapshot_sha256": "ca3577bac95582b048a9d465bbfc5843ed21f8a7003968507e3505f29120deaf",
+  "repository_metadata": [
+    {
+      "full_name": "powersync-ja/powersync-service",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T11:25:28Z",
+      "url": "https://github.com/powersync-ja/powersync-service"
+    },
+    {
+      "error": "Moved Permanently"
+    },
+    {
+      "error": "Moved Permanently"
+    },
+    {
+      "full_name": "pubkey/rxdb",
+      "default_branch": "master",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-12-01T14:23:49Z",
+      "url": "https://github.com/pubkey/rxdb"
+    }
+  ],
+  "documents": [
+    {
+      "name": "powersync_readme",
+      "url": "https://api.github.com/repos/powersync-ja/powersync-service/contents/README.md",
+      "title": "README.md",
+      "modified_date": null
+    },
+    {
+      "name": "pouchdb_readme",
+      "url": "https://api.github.com/repos/apache/pouchdb/contents/README.md",
+      "title": "README.md",
+      "modified_date": null
+    },
+    {
+      "name": "rxdb_readme",
+      "url": "https://api.github.com/repos/pubkey/rxdb/contents/README.md",
+      "title": "README.md",
+      "modified_date": null
+    },
+    {
+      "name": "rxdb_transactions",
+      "url": "https://api.github.com/repos/pubkey/rxdb/contents/docs-src/docs/transactions-conflicts-revisions.md",
+      "title": "transactions-conflicts-revisions.md",
+      "modified_date": null
+    },
+    {
+      "name": "rxdb_dexie",
+      "url": "https://api.github.com/repos/pubkey/rxdb/contents/docs-src/docs/rx-storage-dexie.md",
+      "title": "rx-storage-dexie.md",
+      "modified_date": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "tools\\bun.exe",
+    "test",
+    "scripts/service-worker.test.ts"
+  ],
+  "cwd": "roastbook",
+  "exit_code": 0,
+  "elapsed_seconds": 0.187,
+  "log": "H:\\Codex\\coffee life\\docs\\phase0\\01a231f9-674b-7490-b636-7db104f7bac0\\evidence\\upstream-sw-tests.log"
+}

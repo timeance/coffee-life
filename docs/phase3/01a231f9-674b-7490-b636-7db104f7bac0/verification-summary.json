@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-02T01:23:02.615Z",
+  "version": "1.0.0-preview.1",
+  "tests": {
+    "total": 413,
+    "passed": 413,
+    "failed": 0,
+    "files": 12
+  },
+  "source": {
+    "files": 71,
+    "matchedWorkspaceFiles": 70,
+    "sha256": "1339cf7e9cbd39b54e1080a3529828578e7accd67da279f4af5e3c1484017241",
+    "bytes": 338198
+  },
+  "notVerified": [
+    "Android device",
+    "Docker Compose Linux native runtime and distribution licensing",
+    "two physical devices over production HTTPS",
+    "real model accuracy and endpoint compatibility",
+    "new bound-restore confirmation file picker workflow",
+    "user stage acceptance"
+  ]
+}

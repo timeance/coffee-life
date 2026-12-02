@@ -1,0 +1,50 @@
+{
+  "environment": {
+    "node": "v24.13.0",
+    "sqlite": "3.50.4"
+  },
+  "scope": "Node SQLite protocol primitive + pure causality kernel; no browser/Dexie, network, account auth, production backup or complete business implementation",
+  "tests": [
+    {
+      "name": "S05 response loss/retry and payload binding",
+      "result": "PASS"
+    },
+    {
+      "name": "S03/S04 stale same/different-field edits preserve both candidates",
+      "result": "PASS"
+    },
+    {
+      "name": "S06 stale edit cannot revive deleted entity",
+      "result": "PASS"
+    },
+    {
+      "name": "S16 client clocks do not decide revisions",
+      "result": "PASS"
+    },
+    {
+      "name": "X02/S09 stable-id migration of 5 bags and 10 brews is repeatable",
+      "result": "PASS"
+    },
+    {
+      "name": "S08 SQLite BLOB/reference transaction rollback and restart",
+      "result": "PASS"
+    },
+    {
+      "name": "X03 two SQLite connections enforce write lock",
+      "result": "PASS"
+    },
+    {
+      "name": "S07 identical absolute observations coalesce, different values conflict",
+      "result": "PASS"
+    },
+    {
+      "name": "S14 known included/excluded and late backfill remain distinct",
+      "result": "PASS"
+    },
+    {
+      "name": "S14 resolution command retry is idempotent and stale solve conflicts",
+      "result": "PASS"
+    }
+  ],
+  "database": "H:\\Codex\\coffee life\\docs\\phase0\\01a231f9-674b-7490-b636-7db104f7bac0\\sqlite-data-CE4MTl\\protocol.sqlite"
+}

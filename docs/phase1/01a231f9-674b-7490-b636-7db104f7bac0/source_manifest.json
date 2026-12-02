@@ -1,0 +1,210 @@
+{
+  "application_version": "0.1.0-alpha.1",
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 116,
+      "sha256": "3bb3a320357e39634fbac9f82a514f351f7441c5dcb68dc2fe72ad3522308b94"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size": 2414,
+      "sha256": "b640a08430d1975be3921dc2e9fc0680028ee03c5e15e03f42ddfc2edd3bb1d6"
+    },
+    {
+      "path": "index.html",
+      "size": 523,
+      "sha256": "bb6b59127c0b6ef15ccf51c2d03674e0e409333df9fa63c40e1a900148188418"
+    },
+    {
+      "path": "LICENSE",
+      "size": 35184,
+      "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
+    },
+    {
+      "path": "package-lock.json",
+      "size": 53159,
+      "sha256": "d2ae62b12005b53f089b9d74383b7a33a6afe22ce807eb7043445fe389d7722a"
+    },
+    {
+      "path": "package.json",
+      "size": 676,
+      "sha256": "deef5797411f1b67245568f246919e6b727f49c363fe4511ed939b7d5979d61f"
+    },
+    {
+      "path": "public/icon-192.png",
+      "size": 1325,
+      "sha256": "385e459c0eed784d062a304674e22b410f7489a67a9da94c6bea02437bf9a5d0"
+    },
+    {
+      "path": "public/icon-512.png",
+      "size": 3734,
+      "sha256": "bb7d538e4c5d95c1cb14621b9472c2cc1cdb493758682e62cbaa2473d2bd4342"
+    },
+    {
+      "path": "public/icon.svg",
+      "size": 483,
+      "sha256": "fa6923b1a8d50e3c063f50525b759f24d5a599dd6df905d2636422a1a5c9414b"
+    },
+    {
+      "path": "public/LICENSE.txt",
+      "size": 35184,
+      "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "size": 463,
+      "sha256": "504fae548e2eba9bc8ab15a2fe3d9ebad03b7d24d9ec0e86302546523b6ce6f7"
+    },
+    {
+      "path": "public/THIRD_PARTY_NOTICES.txt",
+      "size": 405453,
+      "sha256": "e078a1bca43637d284058f5aca084eaa06f11addc5f0da0807340c3b27a3b90a"
+    },
+    {
+      "path": "README.md",
+      "size": 4564,
+      "sha256": "6c54c82eaf8cd7ad20ef9368b365b0c29c2a8979f000278a384909d8712f779d"
+    },
+    {
+      "path": "src/components/ui.tsx",
+      "size": 3244,
+      "sha256": "6f6c8a167ba64194c2c9294581026775cc87cde9e17117046bc5332c5d8aa7f8"
+    },
+    {
+      "path": "src/lib/ai.ts",
+      "size": 12861,
+      "sha256": "ee641fbc5273eb63f67620535ac78b82b62961d34c84695f2334f61220b01436"
+    },
+    {
+      "path": "src/lib/backup.ts",
+      "size": 18937,
+      "sha256": "70ce2fb5660b03eb1598939383720dbb2349e3dfc1fd508cd2b3c42f445dde92"
+    },
+    {
+      "path": "src/lib/db.ts",
+      "size": 1784,
+      "sha256": "5bf7cc8ece383a54efb2fa58a24b9c7ba99b9595082792f91d9040b51bae9686"
+    },
+    {
+      "path": "src/lib/domain.ts",
+      "size": 11218,
+      "sha256": "5f0f35b44466b50598b2c99818583a29dc2b118ae77945fb2629f6515be697a5"
+    },
+    {
+      "path": "src/lib/fields.ts",
+      "size": 4678,
+      "sha256": "5fdd9b16988a407b0891019871a0fa4857c1c80d77f63901b3e6202408a6c09b"
+    },
+    {
+      "path": "src/lib/format.ts",
+      "size": 3553,
+      "sha256": "bb03022001f1334b8150857945ecfe971f6c4932124e5a96a5f15dd8650ff5dc"
+    },
+    {
+      "path": "src/lib/models.ts",
+      "size": 3893,
+      "sha256": "ce8169804d0e89852865afb66c8c9f71f5cdd9594a88e7f49bf0c1d4c0eaae40"
+    },
+    {
+      "path": "src/lib/recipes.ts",
+      "size": 3068,
+      "sha256": "201ca6a4fa37263612f64691e76f31ae421432c6cbf12bdb0bf897e8cb127c72"
+    },
+    {
+      "path": "src/lib/repository.ts",
+      "size": 23193,
+      "sha256": "80068f7c8e9cf26572e7bd8d5c7b9e83652a08da48fca6b7cef2bf42cf6bb1bb"
+    },
+    {
+      "path": "src/lib/state.tsx",
+      "size": 1041,
+      "sha256": "10743d78f4f4e01adb09d9be691f4f4881f15d633d1974ec50457e105f3ed98f"
+    },
+    {
+      "path": "src/main.tsx",
+      "size": 7344,
+      "sha256": "f32f97e62e05732bd8208516ead5c17b83170bd0276569bb3dc3573a84cbbcef"
+    },
+    {
+      "path": "src/pages/BeansPage.tsx",
+      "size": 21351,
+      "sha256": "db0895bfcbe7d62ea87729bc2b2d278416278092f830071c1ee69293b65d4ca7"
+    },
+    {
+      "path": "src/pages/BrewPage.tsx",
+      "size": 22329,
+      "sha256": "3e9f3013fc8784d02507a42b445ee6d8852dde3d37d5e010bdecb2096b48e455"
+    },
+    {
+      "path": "src/pages/EquipmentPage.tsx",
+      "size": 23702,
+      "sha256": "657657790dd22fe1f51cc2367d36c958c0bbfbd4e72ffa220fe896d871df4b06"
+    },
+    {
+      "path": "src/pages/HistoryPage.tsx",
+      "size": 8632,
+      "sha256": "7c1d4451aa9378b6b9b50d6cf18c1d36a24f2b9571f17f28ae6e14809996648a"
+    },
+    {
+      "path": "src/pages/RecipesPage.tsx",
+      "size": 21854,
+      "sha256": "3a01cccab0ef8931eb3b0873ca2fba851b9a886e5cda1402b84775446558653a"
+    },
+    {
+      "path": "src/pages/SettingsPage.tsx",
+      "size": 10479,
+      "sha256": "68490fba21b0030ed351309155dee5877efbf682af14ee0eb5cb4413b69dc0e7"
+    },
+    {
+      "path": "src/styles.css",
+      "size": 16313,
+      "sha256": "083caf740d8121af32335bd4d824a40593200d0daa31189e3759a39d40acb5e8"
+    },
+    {
+      "path": "tests/ai.test.ts",
+      "size": 17174,
+      "sha256": "e897caa07e188b5ea3b1521f9b620533108d58fba341d0b38ea588f1d7bf9e08"
+    },
+    {
+      "path": "tests/backup.test.ts",
+      "size": 28923,
+      "sha256": "6a3986d9c84cdd95a5a704b548b03cb10fef8b84f48bcb10de7657598515eb31"
+    },
+    {
+      "path": "tests/domain.test.ts",
+      "size": 12029,
+      "sha256": "fe3f918acb0a314e69021659f2ec029282c696e308dc261bc0229ce801467f0e"
+    },
+    {
+      "path": "tests/recipes.test.ts",
+      "size": 7981,
+      "sha256": "ebac40f4af6aae132672ae4342e71c1a9a83d6e407e28cde58d94059d444c132"
+    },
+    {
+      "path": "tests/repository.test.ts",
+      "size": 34581,
+      "sha256": "e5edc2d8ac09bba38bf7b505fc5856cbdde333b20cd0e206afbdb6c2ab411590"
+    },
+    {
+      "path": "tests/setup.ts",
+      "size": 29,
+      "sha256": "e2774ae3ae7c2dfb40ade3eae7d50a45a063e5624985a7f2fe4f095d25aef718"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size": 405453,
+      "sha256": "e078a1bca43637d284058f5aca084eaa06f11addc5f0da0807340c3b27a3b90a"
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 375,
+      "sha256": "380bca2730c9c2d8156682215033be91014f033a7d5d80a2a7b6f737abac032e"
+    },
+    {
+      "path": "vite.config.ts",
+      "size": 1677,
+      "sha256": "15e317544d4d23b1b67daa714406ca1bf0e31efa41fa030a6c6c41914ac4db02"
+    }
+  ]
+}

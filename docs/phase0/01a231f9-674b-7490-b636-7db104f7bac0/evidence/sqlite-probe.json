@@ -1,0 +1,10 @@
+{
+  "command": [
+    "node",
+    "probe_sqlite.mjs"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "elapsed_seconds": 0.219,
+  "log": "H:\\Codex\\coffee life\\docs\\phase0\\01a231f9-674b-7490-b636-7db104f7bac0\\evidence\\sqlite-probe.log"
+}

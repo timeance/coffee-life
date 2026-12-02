@@ -1,0 +1,34 @@
+services:
+  coffee-life:
+    build: .
+    init: true
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "127.0.0.1:${COFFEE_PORT:-3000}:3000"
+    environment:
+      COFFEE_ORIGIN: "${COFFEE_ORIGIN:?Set the exact HTTPS browser origin}"
+      COFFEE_PASSWORD_FILE: /run/secrets/coffee_password
+      COFFEE_DB: /data/coffee.sqlite
+      COFFEE_BACKUP_DIR: /backups
+      COFFEE_BACKUP_INTERVAL_MS: "86400000"
+    secrets:
+      - coffee_password
+    volumes:
+      - coffee-data:/data
+      - coffee-backups:/backups
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+secrets:
+  coffee_password:
+    file: "${COFFEE_PASSWORD_FILE:?Set an existing password file outside the repository}"
+
+volumes:
+  coffee-data:
+  coffee-backups:

@@ -1,0 +1,56 @@
+{
+  "environment": {
+    "node": "v24.13.0"
+  },
+  "scope": "localhost mock only; no real model inference, browser CORS/mixed-content, credential persistence, sync/export or actual packaging recognition tested",
+  "tests": [
+    {
+      "name": "base URL root/v1/custom path/trailing slash",
+      "result": "PASS"
+    },
+    {
+      "name": "independent text/vision models and image_url draft shape",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP preflight allow/deny headers only; not browser enforcement",
+      "result": "PASS"
+    },
+    {
+      "name": "unauthorized",
+      "result": "PASS"
+    },
+    {
+      "name": "forbidden",
+      "result": "PASS"
+    },
+    {
+      "name": "vision-unsupported",
+      "result": "PASS"
+    },
+    {
+      "name": "malformed",
+      "result": "PASS"
+    },
+    {
+      "name": "timeout",
+      "result": "PASS"
+    },
+    {
+      "name": "unreachable endpoint yields generic network failure",
+      "result": "PASS"
+    }
+  ],
+  "request_metadata_without_credentials": [
+    {
+      "path": "/gateway/v1/chat/completions",
+      "model": "text-mock",
+      "vision": false
+    },
+    {
+      "path": "/gateway/v1/chat/completions",
+      "model": "vision-mock",
+      "vision": true
+    }
+  ]
+}

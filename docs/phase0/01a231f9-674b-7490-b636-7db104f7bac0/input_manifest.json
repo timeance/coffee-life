@@ -1,0 +1,80 @@
+{
+  "archive_sha256": "c1e49c70a9b7640b78b4eaccf1d2570d9558972e8cfb1a9a4657d949eae98bd0",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "size": 1817,
+      "sha256": "323203bce3f3c5f2df340982652edd1da72e39bc4d18b808d393b3385d3c58c5"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size": 2082,
+      "sha256": "7aee2f8499fbe940dfcfe30d6c0f0ad7eef79c35541e3e371d25ea60007a316a"
+    },
+    {
+      "path": "README.md",
+      "size": 3613,
+      "sha256": "a0b18802046b372d6b084a70befc59863f6b12847442e96bdc79545ffad489e3"
+    },
+    {
+      "path": "docs/ACCEPTANCE.md",
+      "size": 12204,
+      "sha256": "e40ffb13c0e4337b7a54d53dbc3c65300e43fa24c05cc180875156f1bebdd6b6"
+    },
+    {
+      "path": "docs/DATA_CONTRACT.md",
+      "size": 9915,
+      "sha256": "7a4affcbb9658fd74d40dc16e1f84f75497aece5f144b109a350b3630f1ce264"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "size": 6335,
+      "sha256": "64c88bc06862f0b367ebd1dba8a3976c5908467d5b9e89530a5bf363433b61b6"
+    },
+    {
+      "path": "docs/PHASE_0.md",
+      "size": 10578,
+      "sha256": "df0c6f86b70c7d878bb2cca6fddb66c703699441782b6f77307e3a99b6ad48c6"
+    },
+    {
+      "path": "docs/PRD.md",
+      "size": 17171,
+      "sha256": "b9b8fe13aa699a3cd91b633b4fcd7916330487b358a92981c6de6c858d8597f6"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "size": 5283,
+      "sha256": "b439426d1dc1abf1ff4f8fb8105ccbddfdd098e119a953f47ef44f8484291ad5"
+    },
+    {
+      "path": "docs/TRACEABILITY.md",
+      "size": 7854,
+      "sha256": "f4041b95e781769e9e4cc02755161e6665cf455de0ed16ac624c820e9d09d8f8"
+    },
+    {
+      "path": "prompts/CODEX_PROMPT.md",
+      "size": 3597,
+      "sha256": "84bc723663fa1eca078c6231e28284c6efd7f76ede7d06e13b3ce7362ddb0793"
+    },
+    {
+      "path": "prompts/REVIEW_PROMPT.md",
+      "size": 5454,
+      "sha256": "1ea0a1279d8d3df1549861c67cd373276eb7d2bde833cfe1ac0c40b6aaadb51d"
+    },
+    {
+      "path": "references/development_readiness_review.md",
+      "size": 19291,
+      "sha256": "2231f73708a7bc92908b5c12e3394d140576672944ebed117451f706251b7cb4"
+    },
+    {
+      "path": "references/review_round_1.md",
+      "size": 27740,
+      "sha256": "ddee61a2857321c63c4744a4c2471fc10df150fe8f213b7feacbf94cdf948ea8"
+    },
+    {
+      "path": "references/review_round_3.txt",
+      "size": 25580,
+      "sha256": "689cb22efe8590d323bb8d15a364804cb8dd5c591d441717bb0ecd3a35634387"
+    }
+  ]
+}

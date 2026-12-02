@@ -1,0 +1,70 @@
+{
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "bugs": {
+    "url": "https://github.com/oven-sh/issues"
+  },
+  "dist": {
+    "shasum": "28bc3e8fea7c55f9b8264f01c8744f90865f8c7b",
+    "tarball": "https://registry.npmjs.org/@oven/bun-windows-x64/-/bun-windows-x64-1.4.5.tgz",
+    "fileCount": 3,
+    "integrity": "sha512-FNvply651vcE/GHgNWz6mZvhmkwBuu8Hw54oNzA+CQog+HW+542rXQmZqNHRkFxazD9L3xi+iTtvO3engAgJfw==",
+    "signatures": [
+      {
+        "sig": "MEUCIHxiN+dXP5LopJGttgsr25tMB4CB2GLv8Z0PjL0uoOkhAiEAwKvM6Xpkl+UpTD6qDKJX8fYEr8gs5LLBK+0PoN9kwxA=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "sig": "MEQCIB+/moQBGLoW6mLC1rmB0tePFjh9qTA8U1bPQhMruiY7AiBh33UJPf020DhI3WEwdIRvquu4N2NAnDOpE9ioj24n+Q==",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "unpackedSize": 115379265
+  },
+  "name": "@oven/bun-windows-x64",
+  "gitHead": "a7733435cf40429e3b35c36072769df2052b80f1",
+  "license": "MIT",
+  "_npmUser": {
+    "name": "GitHub Actions",
+    "email": "npm-oidc-no-reply@github.com",
+    "trustedPublisher": {
+      "id": "github",
+      "oidcConfigId": "5e1e58ad-a71b-4d63-8f2f-dddf5c02b8b6"
+    }
+  },
+  "homepage": "https://bun.com",
+  "repository": {
+    "url": "git+https://github.com/oven-sh/bun.git",
+    "type": "git"
+  },
+  "_npmVersion": "12.2.2",
+  "description": "This is the macOS arm64 binary for Bun, a fast all-in-one JavaScript runtime.",
+  "directories": {},
+  "maintainers": [
+    {
+      "name": "robobun",
+      "email": "bot@oven.sh"
+    },
+    {
+      "name": "ashcon",
+      "email": "ashcon@partovi.net"
+    },
+    {
+      "name": "jarred",
+      "email": "jarred@jarredsumner.com"
+    }
+  ],
+  "_nodeVersion": "27.0.0-alpha.0.1.1",
+  "_hasShrinkwrap": false,
+  "preferUnplugged": true,
+  "_npmOperationalInternal": {
+    "tmp": "tmp/bun-windows-x64_1.4.5_1795078493163_0.5314865052570787",
+    "host": "s3://npm-registry-packages-npm-production"
+  },
+  "_id": "@oven/bun-windows-x64@1.4.5",
+  "version": "1.4.5"
+}

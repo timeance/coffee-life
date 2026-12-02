@@ -1,0 +1,14 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "checkout-index",
+    "--force",
+    "--all"
+  ],
+  "cwd": "roastbook",
+  "exit_code": 0,
+  "elapsed_seconds": 0.188,
+  "log": "H:\\Codex\\coffee life\\docs\\phase0\\01a231f9-674b-7490-b636-7db104f7bac0\\evidence\\roastbook-lf-checkout.log"
+}

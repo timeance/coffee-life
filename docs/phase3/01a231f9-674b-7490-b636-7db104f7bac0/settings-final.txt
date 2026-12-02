@@ -1,0 +1,108 @@
+- complementary:
+  - link "咖啡日常 COFFEE, AT YOUR OWN PACE":
+    - /url: "#home"
+    - strong: 咖啡日常
+    - generic: COFFEE, AT YOUR OWN PACE
+  - navigation "主导航":
+    - button "首页":
+      - generic: ⌂
+      - generic: 首页
+    - button "豆仓":
+      - generic: ◒
+      - generic: 豆仓
+    - button "冲一杯":
+      - generic: ＋
+      - generic: 冲一杯
+    - button "历史":
+      - generic: ≋
+      - generic: 历史
+    - button "配方":
+      - generic: ▤
+      - generic: 配方
+    - button "设备":
+      - generic: ⌁
+      - generic: 设备
+    - button "统计":
+      - generic: ◷
+      - generic: 统计
+    - button "调参辅助":
+      - generic: ✧
+      - generic: 调参辅助
+    - button "设置":
+      - generic: ⚙
+      - generic: 设置
+  - text: 本地优先
+  - generic: V1 PREVIEW
+- generic: 让每一杯，都有迹可循。
+- generic: 离线缓存已就绪
+- main:
+  - paragraph: MAKE IT YOURS
+  - heading "偏好与数据" [level=1]
+  - heading "阅读与外观" [level=2]
+  - generic: 语言
+  - combobox "语言":
+    - option "简体中文" [selected]
+    - option "English"
+  - generic: 主题
+  - combobox "主题":
+    - option "跟随系统" [selected]
+    - option "浅色"
+    - option "深色"
+  - heading "本机数据与备份" [level=2]
+  - generic: 本地优先
+  - paragraph: 初始化完成后可离线记录。浏览器清理可能移除本地数据，请定期保存完整备份。
+  - paragraph: "存储状态: 尚未获持久化许可 · 3.1 MB / 10243 MB"
+  - button "请求保留本地数据"
+  - button "下载完整备份"
+  - button "导出 JSON"
+  - button "导出 CSV"
+  - generic: 从完整备份恢复（将覆盖当前本地业务数据）
+  - button "从完整备份恢复（将覆盖当前本地业务数据）"
+  - paragraph: CSV / JSON 用于交换和分析；恢复请使用完整 ZIP 备份。
+  - heading "自定义冲煮字段" [level=2]
+  - paragraph: 管理数字、文本、单选与布尔字段。已保存历史保留原始名称、类型、单位和选项。
+  - button "管理自定义字段"
+  - heading "可选自托管与同步" [level=2]
+  - generic: 已绑定
+  - paragraph: 单机离线记录始终可用。绑定你自己的服务器后，业务数据和图片参与同步；AI 配置及凭据仅留在本机。同步不能代替备份。
+  - paragraph: http://127.0.0.1:4180
+  - status: "上次完整核对: 2026/12/2 05:23:56 · 待同步: 0 · 冲突: 0"
+  - button "立即同步"
+  - button "暂停同步"
+  - button "解绑…"
+  - generic: 会话过期时重新登录
+  - textbox "会话过期时重新登录"
+  - button "重新登录" [disabled]
+  - heading "AI 连接（可选）" [level=2]
+  - paragraph: 用于包装识别。只有你主动请求时，选中的图片才会发送至以下端点。模型结果需校验和人工确认。
+  - generic: API Base URL
+  - textbox "API Base URL API 根或 /v1 根，保留自定义网关路径。":
+    - /placeholder: https://api.example.com/v1
+  - generic: API 根或 /v1 根，保留自定义网关路径。
+  - generic: API Key
+  - textbox "API Key"
+  - generic: 默认模型 ID
+  - textbox "默认模型 ID"
+  - generic: 图片识别模型（留空则同默认模型）
+  - textbox "图片识别模型（留空则同默认模型）"
+  - paragraph: Key 仅保存在本机独立设置库，不进入备份、导出或同步。同源脚本仍可能访问它；请使用可信端点和受限令牌。
+  - button "保存 AI 配置"
+  - button "测试文本"
+  - button "测试图片"
+  - button "清除本地 AI 凭据"
+  - heading "关于此版本" [level=2]
+  - paragraph:
+    - text: 咖啡日常 · Coffee Life
+    - generic: 1.0.0 Preview
+  - paragraph: 独立本地 PWA · AGPL-3.0-only。可选 SQLite 自托管及多设备同步，含实时计时、自定义字段和调参辅助。
+  - paragraph:
+    - link "AGPL-3.0":
+      - /url: /LICENSE.txt
+    - link "对应应用源码":
+      - /url: /source.zip
+    - link "第三方许可通知":
+      - /url: /THIRD_PARTY_NOTICES.txt
+  - button "重置本地数据…"
+- contentinfo:
+  - text: 记录风味，也记录日常。
+  - generic: COFFEE LIFE
