@@ -19,7 +19,7 @@ RUN tar -czf dist/source.tar.gz package.json package-lock.json index.html tsconf
 FROM node:24.13.0-bookworm-slim AS server-deps
 WORKDIR /app/server
 COPY server/package.json server/package-lock.json ./
-RUN npm ci --omit=dev --no-audit --no-fund
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
 FROM node:24.13.0-bookworm-slim
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 COFFEE_DB=/data/coffee.sqlite COFFEE_DIST=/app/dist COFFEE_BACKUP_DIR=/backups COFFEE_PASSWORD_FILE=/run/secrets/coffee_password

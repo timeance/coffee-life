@@ -63,7 +63,7 @@ jobs:
       - name: Install client dependencies from lockfile
         run: npm ci --no-audit --no-fund
       - name: Install server dependencies from lockfile
-        run: npm ci --prefix server --no-audit --no-fund
+        run: npm ci --prefix server --ignore-scripts --no-audit --no-fund
       - name: Test client and server
         run: npm test
       - name: Build application and corresponding source

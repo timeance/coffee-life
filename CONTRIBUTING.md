@@ -8,13 +8,13 @@ Coffee Life 当前为 `1.0.0-preview.1` 开发预览。欢迎通过 Issue 描述
 
 ```sh
 npm ci --ignore-scripts
-npm ci --prefix server --no-audit --no-fund
+npm ci --prefix server --ignore-scripts --no-audit --no-fund
 npm test
 npm run build
 npm run dev
 ```
 
-完整测试需要服务端的原生 SQLite 与图片库。`npm test` 包括合成数据下的领域测试、真实本机 HTTP/SQLite 及隔离 IndexedDB 集成；不要将任何测试指向日常使用的数据库。测试产生的临时数据库、图片和备份留在隔离测试目录，不随 PR 提交。
+完整测试需要服务端的原生 SQLite 与图片库；当前锁定包使用平台二进制并跳过安装脚本，避免误触发本地重编译。`npm test` 实际执行 SQLite 与图片处理，不能只以安装成功判断原生依赖可用。测试包括合成数据下的领域测试、真实本机 HTTP/SQLite 及隔离 IndexedDB 集成；不要将任何测试指向日常使用的数据库。测试产生的临时数据库、图片和备份留在隔离测试目录，不随 PR 提交。
 
 修改依赖时同步更新对应目录的锁文件，说明原因和许可证变化。构建生成 `dist/source.zip`，用于提供对应源码；不要手动修改生成文件代替源文件。
 

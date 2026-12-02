@@ -40,7 +40,7 @@ AI Key 保存在本机独立设置库，不进入普通导出、完整备份或�
 
 ```sh
 npm ci --ignore-scripts
-npm ci --prefix server --no-audit --no-fund
+npm ci --prefix server --ignore-scripts --no-audit --no-fund
 npm test
 npm run build
 npm run preview -- --port 4173 --strictPort
@@ -48,7 +48,7 @@ npm run preview -- --port 4173 --strictPort
 
 在浏览器打开 `http://127.0.0.1:4173/`。这条预览命令只提供本地前端，不会启动同步服务器。开发时可改用 `npm run dev` 获得热更新。
 
-完整测试包含真实本机 HTTP/SQLite 集成，需要安装 `server/` 依赖；服务端原生 SQLite 与图片库的安装脚本不能一并跳过。只试用纯本地应用可省略服务端安装与 `npm test`，保留根依赖安装、构建和预览步骤。
+完整测试包含真实本机 HTTP/SQLite 及图片处理，需要安装 `server/` 依赖。当前锁定版本使用随包提供的平台二进制；`--ignore-scripts` 避免安装时误触发本地 `node-gyp` 重编译，实际可用性由测试验证。更换平台或依赖后应重新安装并检查，不能跨平台复制 `node_modules`。只试用纯本地应用可省略服务端安装与 `npm test`，保留根依赖安装、构建和预览步骤。
 
 `npm run build` 生成 `dist/` 和对应应用源码包 `dist/source.zip`，设置页提供源码下载。源码包供重建应用；完整需求、阶段报告和截图保留在本仓库。源码包按构建时工作区生成，修改后应重新构建。
 

@@ -7,7 +7,7 @@
 从仓库根目录执行，使用 Node 24：
 
 ```powershell
-npm ci --prefix server --registry=https://registry.npmjs.org --no-audit --no-fund
+npm ci --prefix server --ignore-scripts --registry=https://registry.npmjs.org --no-audit --no-fund
 npm run build
 $env:COFFEE_ORIGIN = 'http://127.0.0.1:3000'
 $env:COFFEE_INSECURE_LOCAL = '1'
