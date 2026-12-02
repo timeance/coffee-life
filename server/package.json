@@ -1,0 +1,10 @@
+{
+  "name": "coffee-life-server",
+  "version": "0.2.0-beta.1",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": { "node": ">=24 <25" },
+  "scripts": { "start": "node index.mjs", "backup": "node cli.mjs backup", "restore": "node cli.mjs restore", "init": "node cli.mjs init" },
+  "dependencies": { "better-sqlite3": "13.2.0", "sharp": "0.35.6" }
+}
