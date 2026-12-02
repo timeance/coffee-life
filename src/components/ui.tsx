@@ -10,7 +10,7 @@ export function PageHeader({eyebrow,title,children}:{eyebrow?:string;title:strin
 export function Modal({title,children,onClose}:{title:string;children:ReactNode;onClose:()=>void}){
   const ref=useRef<HTMLDialogElement>(null);const {tx}=useUI()
   useEffect(()=>{const d=ref.current; d?.showModal();return()=>{d?.close()}},[])
-  return <dialog ref={ref} className="modal" onCancel={onClose}><div className="modal-head"><h2>{title}</h2><Button aria-label={tx('关闭','Close')} onClick={onClose}>×</Button></div>{children}</dialog>
+  return <dialog ref={ref} className="modal" onCancel={e=>{e.preventDefault();onClose()}}><div className="modal-head"><h2>{title}</h2><Button aria-label={tx('关闭','Close')} onClick={onClose}>×</Button></div>{children}</dialog>
 }
 export function Form({children,onSubmit}:{children:ReactNode;onSubmit:()=>void|Promise<void>}){return <form onSubmit={(e:FormEvent)=>{e.preventDefault();void onSubmit()}}>{children}</form>}
 export function ParamEditor({method,value,onChange,section,advanced=false,hidden=[],order=[]}:{method:Method;value:ParamMap;onChange:(v:ParamMap)=>void;section:'target'|'settings'|'actual';advanced?:boolean;hidden?:string[];order?:string[]}) {

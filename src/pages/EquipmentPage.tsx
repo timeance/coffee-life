@@ -4,7 +4,7 @@ import type { Equipment, GearSet, Method, ParamMap } from '../lib/models'
 import { db, entity } from '../lib/db'
 import { parseScaled } from '../lib/domain'
 import { fields, methodName } from '../lib/fields'
-import { saveAttachment, saveEquipment, saveGearSet } from '../lib/repository'
+import { EquipmentInUseError, removeGearItem, saveAttachment, saveEquipment, saveGearSet } from '../lib/repository'
 import { useUI } from '../lib/state'
 import { Button, Empty, ErrorText, Field, Form, Modal, PageHeader, ParamEditor, Photo, type PageProps } from '../components/ui'
 
@@ -136,24 +136,11 @@ export function EquipmentPage({ data, onBrew }: PageProps) {
   async function remove() {
     if (!removal) return
     await run(async () => {
-      // Keep live references valid, including archived owners and brew drafts.
-      const table = removal.type === 'equipment' ? db.equipment : db.gearSets
-      await db.transaction('rw', [db.equipment, db.gearSets, db.recipes, db.brews, db.settings], async () => {
-        const dataset = await db.settings.get('datasetId')
-        if (dataset && dataset.value !== removal.value.datasetId) throw new Error('Stale dataset')
-        const current = await table.get(removal.value.id)
-        if (!current || current.deletedAt || current.datasetId !== removal.value.datasetId || current.revision !== removal.value.revision) throw new Error('Revision conflict')
-        const brews = await db.brews.where('datasetId').equals(current.datasetId).toArray()
-        let referenced = brews.some(b => !b.deletedAt && (removal.type === 'equipment' ? b.equipmentIds.includes(current.id) : b.gearSetId === current.id))
-        if (removal.type === 'equipment') {
-          const sets = await db.gearSets.where('datasetId').equals(current.datasetId).toArray()
-          const recipes = await db.recipes.where('datasetId').equals(current.datasetId).toArray()
-          referenced ||= sets.some(s => !s.deletedAt && s.equipmentIds.includes(current.id)) || recipes.some(r => !r.deletedAt && r.equipmentIds.includes(current.id))
-        }
-        if (referenced) throw new InputError(tx('此项目仍被组合、配方或冲煮记录引用，不能删除。请取消后选择“归档”，以保留引用和历史。', 'This item is still referenced by a set, recipe or brew and cannot be deleted. Cancel and choose Archive to preserve references and history.'))
-        const now = new Date(Math.max(Date.now(), Date.parse(current.updatedAt) + 1)).toISOString()
-        await table.put({ ...current, revision: current.revision + 1, updatedAt: now, deletedAt: now } as Equipment & GearSet)
-      })
+      try { await removeGearItem(removal.type, removal.value.id, removal.value) }
+      catch (cause) {
+        if (cause instanceof EquipmentInUseError) throw new InputError(tx('此项目仍被组合、配方、冲煮或自定义字段引用，不能删除。请取消后选择“归档”，以保留引用和历史。', 'This item is still referenced by a set, recipe, brew or custom field. Cancel and choose Archive to preserve references and history.'))
+        throw cause
+      }
       setRemoval(null); notify(tx('已删除，历史快照保留', 'Deleted; historical snapshots are retained'))
     })
   }

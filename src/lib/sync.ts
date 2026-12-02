@@ -41,42 +41,67 @@ async function equal(a: DomainRow | undefined, b: DomainRow): Promise<boolean> {
 export class SyncClient {
   private running?: Promise<void>
   private controller?: AbortController
+  private connection?: AbortController
   constructor(private database: CoffeeDB = db, private request: typeof fetch = fetch) {}
+  private cancelConnection(): void { this.connection?.abort(); this.connection = undefined }
   private async current(expected: SyncBinding): Promise<SyncBinding> {
     const now = await this.database.syncState.get('binding')
     if (!now || now.generation !== expected.generation || now.localDatasetId !== (await this.database.settings.get('datasetId'))?.value) throw Error('绑定已变更，已忽略旧请求 / Binding changed; stale request ignored')
     if(now.paused)throw Error('同步已暂停 / Sync paused')
     return now
   }
-  private async api<T>(binding: Pick<SyncBinding, 'url'>, path: string, body?: unknown): Promise<T> {
+  private async api<T>(binding: Pick<SyncBinding, 'url'>, path: string, body?: unknown, signal = this.controller?.signal): Promise<T> {
     const request = this.request
-    const response = await request(binding.url + path, { method: body === undefined ? 'GET' : 'POST', credentials: 'include', headers: body === undefined ? {} : { 'Content-Type': 'application/json' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }), signal: this.controller?.signal, cache: 'no-store' })
+    const response = await request(binding.url + path, { method: body === undefined ? 'GET' : 'POST', credentials: 'include', headers: body === undefined ? {} : { 'Content-Type': 'application/json' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }), signal, cache: 'no-store' })
     if (!response.ok) throw Error(response.status === 401 ? '登录已失效，请重新登录 / Session expired; sign in again' : `同步请求失败 / Sync request failed (${response.status})`)
     return response.json() as Promise<T>
   }
   async bind(url: string, password: string, consent: boolean): Promise<void> {
     if (!consent) throw Error('请确认将本机业务数据迁入该服务器 / Confirm migration first')
-    if (await this.database.syncState.get('binding')) throw Error('请先解绑当前服务器 / Unbind the current server first')
-    const expectedDatasetId = (await this.database.settings.get('datasetId'))?.value
-    if (typeof expectedDatasetId !== 'string') throw Error('本地数据未初始化 / Local data is not initialized')
-    const endpoint = { url: serverURL(url) }
-    await this.api(endpoint, '/api/login', { password })
-    const session = await this.api<{ protocol: number; epoch: string; datasetId: string }>(endpoint, '/api/session')
-    if (session.protocol !== 1 || !session.epoch || !session.datasetId) throw Error('不兼容的同步服务 / Incompatible sync service')
-    await this.database.transaction('rw', this.database.tables, async () => {
-      if (await this.database.syncState.get('binding')) throw Error('绑定已变更 / Binding changed')
-      const localDatasetId = (await this.database.settings.get('datasetId'))?.value
-      if (localDatasetId !== expectedDatasetId) throw Error('本地数据已恢复或重置，已取消旧绑定 / Local dataset changed; old binding canceled')
-      await this.database.syncState.put({ key: 'binding', ...endpoint, epoch: session.epoch, serverDatasetId: session.datasetId, localDatasetId, generation: crypto.randomUUID(), cursor: 0, paused: false })
-      const changes: OutboxEntry['changes'] = []
-      for (const table of domainTables) for (const data of await this.database.table(table).toArray() as DomainRow[]) changes.push({ table, id: data.id, baseRevision: 0, data })
-      if (changes.length) await this.database.syncOutbox.add({ opId: crypto.randomUUID(), changes, status: 'pending', createdAt: new Date().toISOString() })
-    })
-    await this.run()
+    this.cancelConnection()
+    const connection = new AbortController(); this.connection = connection
+    try {
+      if (await this.database.syncState.get('binding')) throw Error('请先解绑当前服务器 / Unbind the current server first')
+      const expectedDatasetId = (await this.database.settings.get('datasetId'))?.value
+      if (typeof expectedDatasetId !== 'string') throw Error('本地数据未初始化 / Local data is not initialized')
+      const endpoint = { url: serverURL(url) }
+      connection.signal.throwIfAborted()
+      await this.api(endpoint, '/api/login', { password }, connection.signal)
+      connection.signal.throwIfAborted()
+      const session = await this.api<{ protocol: number; epoch: string; datasetId: string }>(endpoint, '/api/session', undefined, connection.signal)
+      connection.signal.throwIfAborted()
+      if (session.protocol !== 1 || !session.epoch || !session.datasetId) throw Error('不兼容的同步服务 / Incompatible sync service')
+      await this.database.transaction('rw', this.database.tables, async () => {
+        connection.signal.throwIfAborted()
+        if (await this.database.syncState.get('binding')) throw Error('绑定已变更 / Binding changed')
+        const localDatasetId = (await this.database.settings.get('datasetId'))?.value
+        if (localDatasetId !== expectedDatasetId) throw Error('本地数据已恢复或重置，已取消旧绑定 / Local dataset changed; old binding canceled')
+        await this.database.syncState.put({ key: 'binding', ...endpoint, epoch: session.epoch, serverDatasetId: session.datasetId, localDatasetId, generation: crypto.randomUUID(), cursor: 0, paused: false })
+        const changes: OutboxEntry['changes'] = []
+        for (const table of domainTables) for (const data of await this.database.table(table).toArray() as DomainRow[]) changes.push({ table, id: data.id, baseRevision: 0, data })
+        if (changes.length) await this.database.syncOutbox.add({ opId: crypto.randomUUID(), changes, status: 'pending', createdAt: new Date().toISOString() })
+      })
+      connection.signal.throwIfAborted()
+      await this.run()
+    } finally { if (this.connection === connection) this.connection = undefined }
   }
-  async login(password: string): Promise<void> { const b = await this.database.syncState.get('binding'); if (!b) throw Error('尚未绑定 / Not bound'); await this.api(b, '/api/login', { password }); await this.run() }
-  async pause(paused: boolean): Promise<void> { this.controller?.abort(); await this.database.syncState.update('binding', { paused }); if (!paused) {await this.running?.catch(()=>{});await this.run()} }
+  async login(password: string): Promise<void> {
+    this.cancelConnection()
+    const connection = new AbortController(); this.connection = connection
+    try {
+      const b = await this.database.syncState.get('binding'); if (!b) throw Error('尚未绑定 / Not bound')
+      connection.signal.throwIfAborted()
+      await this.api(b, '/api/login', { password }, connection.signal)
+      connection.signal.throwIfAborted()
+      const current = await this.database.syncState.get('binding')
+      if (current?.generation !== b.generation || current.localDatasetId !== (await this.database.settings.get('datasetId'))?.value) throw Error('绑定已变更，已忽略旧请求 / Binding changed; stale request ignored')
+      connection.signal.throwIfAborted()
+      await this.run()
+    } finally { if (this.connection === connection) this.connection = undefined }
+  }
+  async pause(paused: boolean): Promise<void> { this.cancelConnection(); this.controller?.abort(); await this.database.syncState.update('binding', { paused }); if (!paused) {await this.running?.catch(()=>{});await this.run()} }
   async unbind(): Promise<void> {
+    this.cancelConnection()
     this.controller?.abort()
     const b = await this.database.syncState.get('binding')
     await this.database.transaction('rw', [this.database.syncState, this.database.syncOutbox, this.database.syncShadow, this.database.syncConflicts, this.database.conflictArchive], async () => { for (const c of await this.database.syncConflicts.toArray()) await this.database.conflictArchive.add(archiveConflict(c)); await this.database.syncState.clear(); await this.database.syncOutbox.clear(); await this.database.syncShadow.clear(); await this.database.syncConflicts.clear() })
@@ -214,6 +239,57 @@ export class SyncClient {
         else copy.key='cf_'+crypto.randomUUID().replaceAll('-','')
         if(oldIndex>=0)rows[oldIndex]=c.remote;else rows.push(c.remote)
         rows.push(copy);keys.delete(c.id);keys.add(rowKey(c.table,copy.id))
+      }
+    }
+    // A photo and its owner are one choice. Keep rejected bytes as inert
+    // tombstones so full backups still preserve images from superseded intents.
+    const pictureOwners = new Set<string>()
+    for (const c of conflicts) {
+      if (c.table === 'bags' || c.table === 'equipment') pictureOwners.add(rowKey(c.table, c.entityId))
+      if (c.table === 'attachments') for (const row of [c.base, c.local, c.remote]) {
+        if (row) pictureOwners.add(rowKey(row.ownerType === 'bag' ? 'bags' : 'equipment', String(row.ownerId)))
+      }
+    }
+    const ownerKey = (type: unknown, id: unknown) => rowKey(type === 'bag' ? 'bags' : 'equipment', String(id))
+    for (const op of [...queued].reverse()) for (const c of [...op.changes].reverse()) {
+      if (c.table === 'attachments' && pictureOwners.has(ownerKey(c.data.ownerType, c.data.ownerId)) && !chosen.attachments.some(a => a.id === c.id)) chosen.attachments.push(structuredClone(c.data) as unknown as AppData['attachments'][number])
+    }
+    for (const key of pictureOwners) {
+      const [table, id] = key.split(':') as ['bags' | 'equipment', string]
+      const owner = chosen[table].find(row => row.id === id)
+      if (owner && !owner.deletedAt && owner.attachmentId) {
+        const index = chosen.attachments.findIndex(a => a.id === owner.attachmentId)
+        if (index < 0 || chosen.attachments[index].deletedAt) {
+          // Choosing the remote owner may undo a queued physical removal of its
+          // old photo. Restore the canonical bytes, and supersede that removal.
+          const photo = shadow.find(row => row.table === 'attachments' && row.id === owner.attachmentId)?.data
+          if (photo && ownerKey(photo.ownerType, photo.ownerId) === key && photo.deletedAt) {
+            // A server tombstone cannot be revived. An explicit choice of an
+            // owner still using that photo gets a fresh image identity instead.
+            const source = before.attachments.find(a => a.id === photo.id) ?? photo
+            const now = new Date(Math.max(Date.now(), Date.parse(owner.updatedAt) + 1)).toISOString()
+            const copy = { ...structuredClone(source), id: crypto.randomUUID(), revision: 1, factId: crypto.randomUUID(), createdAt: now, updatedAt: now, deletedAt: null } as AppData['attachments'][number]
+            chosen.attachments.push(copy)
+            Object.assign(owner, { attachmentId: copy.id, revision: owner.revision + 1, factId: crypto.randomUUID(), updatedAt: now })
+            keys.add(key); keys.add(rowKey('attachments', copy.id))
+          } else if (photo && !photo.deletedAt && ownerKey(photo.ownerType, photo.ownerId) === key) {
+            const canonical = structuredClone(photo) as unknown as AppData['attachments'][number]
+            if (index < 0) chosen.attachments.push(canonical); else chosen.attachments[index] = canonical
+            keys.delete(rowKey('attachments', canonical.id))
+          }
+        }
+      }
+      for (const [index, photo] of chosen.attachments.entries()) {
+        const canonical = shadow.find(row => row.table === 'attachments' && row.id === photo.id)?.data
+        if (ownerKey(photo.ownerType, photo.ownerId) === key && canonical?.deletedAt) {
+          chosen.attachments[index] = structuredClone(canonical) as unknown as AppData['attachments'][number]
+          keys.delete(rowKey('attachments', photo.id))
+          continue
+        }
+        if (photo.deletedAt || ownerKey(photo.ownerType, photo.ownerId) !== key || (owner && !owner.deletedAt && owner.attachmentId === photo.id)) continue
+        const now = new Date(Math.max(Date.now(), Date.parse(photo.updatedAt) + 1)).toISOString()
+        Object.assign(photo, { revision: photo.revision + 1, factId: crypto.randomUUID(), updatedAt: now, deletedAt: now })
+        keys.add(rowKey('attachments', photo.id))
       }
     }
     await validatePortableData(chosen)

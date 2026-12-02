@@ -1,7 +1,7 @@
 {
   "name": "coffee-life",
   "private": true,
-  "version": "1.0.0-preview.1",
+  "version": "1.0.0",
   "type": "module",
   "license": "AGPL-3.0-only",
   "scripts": {

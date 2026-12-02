@@ -1,6 +1,11 @@
-import type { Recipe } from './models'
+import type { Method, ParamMap, Recipe } from './models'
 import { validateParams } from './domain'
 import { displayParam, fields } from './fields'
+
+/** Keep only the built-in parameters applicable to this method and section. */
+export function applicableParams(value: ParamMap, method: Method, section: 'target' | 'settings' | 'actual'): ParamMap {
+  return Object.fromEntries(Object.entries(value).filter(([key]) => fields.some(f => f.key === key && f.section === section && (!f.methods || f.methods.includes(method)))))
+}
 
 export function recipeFile(recipe: Recipe): Blob {
   return new Blob([JSON.stringify({ format: 'coffee-life-recipe', version: 1, recipe: { name: recipe.name, method: recipe.method, target: recipe.target, settings: recipe.settings, roast: recipe.roast, process: recipe.process, steps: recipe.steps, notes: recipe.notes } }, null, 2)], { type: 'application/json' })

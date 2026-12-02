@@ -64,6 +64,35 @@ async function releasePicture(previous: Bag | Equipment | undefined, next: Bag |
   if (previous?.attachmentId && previous.attachmentId !== next.attachmentId) await db.attachments.delete(previous.attachmentId)
 }
 
+export class EquipmentInUseError extends Error {}
+export async function removeGearItem(type: 'equipment' | 'set', id: string, expected: Expected): Promise<void> {
+  const expectedState = { ...expected }
+  text(id, 'id', true)
+  await write(async () => {
+    const table = type === 'equipment' ? db.equipment : db.gearSets
+    const current = await table.get(id)
+    if (!current) throw new Error('Equipment or set not found')
+    requireExpected(current, expectedState)
+    await requireDataset(current.datasetId)
+    if (current.deletedAt) return
+    const brews = await db.brews.where('datasetId').equals(current.datasetId).toArray()
+    let referenced = brews.some(b => !b.deletedAt && (type === 'equipment' ? b.equipmentIds.includes(id) : b.gearSetId === id))
+    if (type === 'equipment') {
+      const sets = await db.gearSets.where('datasetId').equals(current.datasetId).toArray()
+      const recipes = await db.recipes.where('datasetId').equals(current.datasetId).toArray()
+      const definitions = await db.fieldDefinitions.where('datasetId').equals(current.datasetId).toArray()
+      referenced ||= sets.some(s => !s.deletedAt && s.equipmentIds.includes(id)) || recipes.some(r => !r.deletedAt && r.equipmentIds.includes(id)) || definitions.some(f => !f.deletedAt && f.equipmentIds.includes(id))
+    }
+    if (referenced) throw new EquipmentInUseError('Item is still referenced; archive it instead')
+    const saved = revised(current, current)
+    saved.deletedAt = saved.updatedAt
+    if (type === 'equipment') {
+      await db.equipment.put({ ...saved, attachmentId: null } as Equipment)
+      for (const photo of await db.attachments.where('ownerId').equals(id).toArray()) if (photo.ownerType === 'equipment' && photo.datasetId === current.datasetId && !photo.deletedAt) await db.attachments.delete(photo.id)
+    } else await db.gearSets.put(saved as GearSet)
+  })
+}
+
 export async function saveCoffee(coffee: Coffee): Promise<Coffee> {
   const input = structuredClone(coffee)
   text(input.name, 'name', true)
@@ -228,7 +257,9 @@ export async function saveBrew(brew: Brew): Promise<Brew> {
     } else {
       saved.equipmentSnapshot = []; saved.recipeSnapshot = null; saved.fieldSnapshots = []
     }
-    if (saved.state === 'saved' && previous?.state !== 'saved' && !saved.lateEntry && saved.observedStocktakeId) {
+    // Revision-1 facts already have an unambiguous post-count relation in the
+    // inventory derivation. Draft promotion still needs its explicit evidence.
+    if (saved.revision > 1 && saved.state === 'saved' && previous?.state !== 'saved' && !saved.lateEntry && saved.observedStocktakeId) {
       const checkpoint = await db.stocktakes.get(saved.observedStocktakeId)
       const bag = await db.bags.get(saved.bagId)
       const key = `brew:${saved.id}`

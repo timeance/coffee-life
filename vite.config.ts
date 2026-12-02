@@ -12,4 +12,4 @@ self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=
 self.addEventListener('fetch',event=>{const request=event.request;const url=new URL(request.url);if(request.method!=='GET'||url.origin!==self.location.origin||url.search||!PATHS.has(url.pathname))return;event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(url.pathname))||fetch(request)));});`
     this.emitFile({type:'asset',fileName:'sw.js',source})
   }
-}], test: { include: ['tests/**/*.test.ts'], environment: 'node', setupFiles: ['./tests/setup.ts'] } })
+}], test: { include: ['tests/**/*.test.{ts,tsx}'], environment: 'node', setupFiles: ['./tests/setup.ts'] } })
